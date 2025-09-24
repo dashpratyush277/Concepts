@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object-Oriented Programming Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 0;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .concept-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .concept-title {
+            font-size: 2rem;
+            color: #4a5568;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .concept-icon {
+            font-size: 2.5rem;
+        }
+
+        .analogy {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #4299e1;
+        }
+
+        .analogy h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .visualization {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .car-dashboard {
+            background: #2d3748;
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            margin: 20px 0;
+        }
+
+        .dashboard-display {
+            background: #1a202c;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .speedometer {
+            width: 100px;
+            height: 100px;
+            border: 5px solid #4299e1;
+            border-radius: 50%;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .fuel-gauge {
+            width: 80px;
+            height: 20px;
+            background: #4a5568;
+            border-radius: 10px;
+            margin: 10px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fuel-level {
+            height: 100%;
+            background: linear-gradient(90deg, #e53e3e, #f6ad55, #68d391);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .tv-remote {
+            background: #2d3748;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px auto;
+            width: 200px;
+            color: white;
+        }
+
+        .remote-button {
+            background: #4a5568;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin: 5px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .remote-button:hover {
+            background: #4299e1;
+        }
+
+        .animal-family {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .animal {
+            text-align: center;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 15px;
+            margin: 10px;
+            min-width: 150px;
+        }
+
+        .animal-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .animal-name {
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .animal-traits {
+            font-size: 0.9rem;
+            color: #4a5568;
+            margin-top: 5px;
+        }
+
+        .shapes-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .shape {
+            text-align: center;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 15px;
+            margin: 10px;
+            min-width: 120px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .shape:hover {
+            transform: scale(1.1);
+        }
+
+        .shape-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .shape-name {
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .code-example {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .code-example .keyword {
+            color: #f687b3;
+        }
+
+        .code-example .string {
+            color: #68d391;
+        }
+
+        .code-example .comment {
+            color: #a0aec0;
+        }
+
+        .interactive-demo {
+            background: #edf2f7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .demo-button {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .demo-button:hover {
+            background: #3182ce;
+        }
+
+        .demo-output {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            min-height: 50px;
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table th {
+            background: #f7fafc;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .comparison-table tr:hover {
+            background: #f7fafc;
+        }
+
+        .benefits {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .benefits h3 {
+            color: #22543d;
+            margin-bottom: 15px;
+        }
+
+        .benefits ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits li {
+            padding: 5px 0;
+            color: #2f855a;
+        }
+
+        .benefits li:before {
+            content: "✅ ";
+            margin-right: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .concept-card {
+                padding: 20px;
+            }
+            
+            .animal-family,
+            .shapes-container {
+                flex-direction: column;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Object-Oriented Programming</h1>
+            <p>The Four Pillars Explained with Visual Examples</p>
+        </div>
+
+        <!-- Encapsulation -->
+        <div class="concept-card slide-in">
+            <div class="concept-title">
+                <span class="concept-icon">🚗</span>
+                <span>1. ENCAPSULATION - "The Car Dashboard"</span>
+            </div>
+            
+            <div class="analogy">
+                <h3>🎯 Real-World Analogy</h3>
+                <p>Think of a car's dashboard. You can see the speedometer, fuel gauge, and temperature, but you can't directly access the engine or fuel tank. The car "encapsulates" (hides) the complex internal workings while providing simple controls (steering wheel, pedals) and information displays.</p>
+            </div>
+
+            <div class="visualization">
+                <h3>📊 Visual Representation</h3>
+                <div class="car-dashboard">
+                    <h4>🚗 Car Dashboard Interface</h4>
+                    <div class="dashboard-display">
+                        <div class="speedometer" id="speedometer">0 mph</div>
+                        <div class="fuel-gauge">
+                            <div class="fuel-level" id="fuelLevel" style="width: 100%;"></div>
+                        </div>
+                        <p>Engine Status: <span id="engineStatus">OFF</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>🎮 Interactive Demo</h3>
+                <button class="demo-button" onclick="startCar()">Start Engine</button>
+                <button class="demo-button" onclick="accelerateCar()">Accelerate</button>
+                <button class="demo-button" onclick="checkFuel()">Check Fuel</button>
+                <div class="demo-output" id="carOutput">Click buttons to interact with the car...</div>
+            </div>
+
+            <div class="code-example">
+<span class="comment"># Encapsulation Example</span>
+<span class="keyword">class</span> Car:
+    <span class="keyword">def</span> __init__(self, make, model):
+        <span class="comment"># Public attributes (accessible from outside)</span>
+        self.make = make
+        self.model = model
+        
+        <span class="comment"># Private attributes (hidden from outside)</span>
+        self._fuel_level = 100
+        self._engine_running = False
+        self._speed = 0
+    
+    <span class="keyword">def</span> start_engine(self):
+        <span class="comment"># Public method to start the car</span>
+        <span class="keyword">if</span> self._fuel_level > 0:
+            self._engine_running = True
+            <span class="keyword">print</span>(<span class="string">f"{self.make} {self.model} engine started!"</span>)
+    
+    <span class="keyword">def</span> get_fuel_level(self):
+        <span class="comment"># Controlled access to private data</span>
+        <span class="keyword">return</span> <span class="string">f"Fuel level: {self._fuel_level}%"</span>
+            </div>
+
+            <div class="benefits">
+                <h3>✅ Encapsulation Benefits</h3>
+                <ul>
+                    <li>Data Protection: Internal data is safe from external modification</li>
+                    <li>Controlled Access: Only specific methods can change internal state</li>
+                    <li>Easier Maintenance: Changes inside don't affect outside code</li>
+                    <li>Clear Interface: Users only see what they need to see</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Abstraction -->
+        <div class="concept-card slide-in">
+            <div class="concept-title">
+                <span class="concept-icon">📺</span>
+                <span>2. ABSTRACTION - "The TV Remote Control"</span>
+            </div>
+            
+            <div class="analogy">
+                <h3>🎯 Real-World Analogy</h3>
+                <p>A TV remote control has simple buttons (power, volume, channel), but you don't need to know about the complex electronics inside the TV. The remote "abstracts away" all the technical details and gives you a simple interface to control the TV.</p>
+            </div>
+
+            <div class="visualization">
+                <h3>📊 Visual Representation</h3>
+                <div class="tv-remote">
+                    <h4>📺 TV Remote Control</h4>
+                    <button class="remote-button" onclick="powerTV()">Power</button>
+                    <button class="remote-button" onclick="volumeUp()">Volume +</button>
+                    <button class="remote-button" onclick="changeChannel()">Channel</button>
+                    <div style="margin-top: 15px; font-size: 0.9rem;">
+                        <p>Status: <span id="tvStatus">OFF</span></p>
+                        <p>Volume: <span id="tvVolume">50</span></p>
+                        <p>Channel: <span id="tvChannel">1</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>🎮 Interactive Demo</h3>
+                <button class="demo-button" onclick="useSamsungRemote()">Use Samsung Remote</button>
+                <button class="demo-button" onclick="useSonyRemote()">Use Sony Remote</button>
+                <div class="demo-output" id="tvOutput">Click buttons to use different TV remotes...</div>
+            </div>
+
+            <div class="code-example">
+<span class="comment"># Abstraction Example</span>
+<span class="keyword">from</span> abc <span class="keyword">import</span> ABC, abstractmethod
+
+<span class="keyword">class</span> TVRemote(ABC):
+    <span class="comment"># Abstract class (blueprint for TV remotes)</span>
+    <span class="keyword">def</span> __init__(self, brand):
+        self.brand = brand
+        self.is_on = False
+        self.volume = 50
+    
+    <span class="keyword">@abstractmethod</span>
+    <span class="keyword">def</span> power_button(self):
+        <span class="comment"># Every TV remote must have a power button</span>
+        <span class="keyword">pass</span>
+
+<span class="keyword">class</span> SamsungTVRemote(TVRemote):
+    <span class="keyword">def</span> power_button(self):
+        <span class="comment"># Samsung-specific implementation</span>
+        self.is_on = <span class="keyword">not</span> self.is_on
+        <span class="keyword">print</span>(<span class="string">f"Samsung TV turned {'ON' if self.is_on else 'OFF'}!"</span>)
+            </div>
+
+            <div class="benefits">
+                <h3>✅ Abstraction Benefits</h3>
+                <ul>
+                    <li>Simplifies Complexity: Hide technical details from users</li>
+                    <li>Focus on Essentials: Show only what users need</li>
+                    <li>Easier to Use: Simple interface for complex functionality</li>
+                    <li>Flexible Implementation: Can change internals without affecting users</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Inheritance -->
+        <div class="concept-card slide-in">
+            <div class="concept-title">
+                <span class="concept-icon">🐕</span>
+                <span>3. INHERITANCE - "The Animal Family Tree"</span>
+            </div>
+            
+            <div class="analogy">
+                <h3>🎯 Real-World Analogy</h3>
+                <p>Think of animals. All animals share basic characteristics (eat, sleep, move), but dogs have specific traits (bark, fetch) and cats have different traits (meow, climb). Dogs and cats "inherit" the basic animal behaviors but add their own unique features.</p>
+            </div>
+
+            <div class="visualization">
+                <h3>📊 Visual Representation</h3>
+                <div class="animal-family">
+                    <div class="animal">
+                        <div class="animal-icon">🐕</div>
+                        <div class="animal-name">Dog</div>
+                        <div class="animal-traits">Inherits: eat, sleep, move<br>Adds: bark, fetch</div>
+                    </div>
+                    <div class="animal">
+                        <div class="animal-icon">🐱</div>
+                        <div class="animal-name">Cat</div>
+                        <div class="animal-traits">Inherits: eat, sleep, move<br>Adds: meow, climb</div>
+                    </div>
+                    <div class="animal">
+                        <div class="animal-icon">🐰</div>
+                        <div class="animal-name">Rabbit</div>
+                        <div class="animal-traits">Inherits: eat, sleep, move<br>Adds: hop, dig</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>🎮 Interactive Demo</h3>
+                <button class="demo-button" onclick="createDog()">Create Dog</button>
+                <button class="demo-button" onclick="createCat()">Create Cat</button>
+                <button class="demo-button" onclick="makeAnimalsAct()">Make Animals Act</button>
+                <div class="demo-output" id="animalOutput">Click buttons to create and interact with animals...</div>
+            </div>
+
+            <div class="code-example">
+<span class="comment"># Inheritance Example</span>
+<span class="keyword">class</span> Animal:
+    <span class="comment"># Parent class (base class)</span>
+    <span class="keyword">def</span> __init__(self, name, species):
+        self.name = name
+        self.species = species
+        self.energy = 100
+    
+    <span class="keyword">def</span> eat(self):
+        <span class="comment"># All animals can eat</span>
+        self.energy += 20
+        <span class="keyword">print</span>(<span class="string">f"{self.name} is eating. Energy: {self.energy}"</span>)
+
+<span class="keyword">class</span> Dog(Animal):
+    <span class="keyword">def</span> __init__(self, name, breed):
+        <span class="keyword">super</span>().__init__(name, <span class="string">"Dog"</span>)
+        self.breed = breed
+    
+    <span class="keyword">def</span> bark(self):
+        <span class="comment"># Dog-specific method</span>
+        <span class="keyword">print</span>(<span class="string">f"{self.name} barks: Woof! Woof!"</span>)
+            </div>
+
+            <div class="benefits">
+                <h3>✅ Inheritance Benefits</h3>
+                <ul>
+                    <li>Code Reuse: Don't repeat common functionality</li>
+                    <li>Hierarchical Organization: Natural parent-child relationships</li>
+                    <li>Extensibility: Easy to add new types without changing existing code</li>
+                    <li>Polymorphism: Child classes can be used where parent classes are expected</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Polymorphism -->
+        <div class="concept-card slide-in">
+            <div class="concept-title">
+                <span class="concept-icon">🎨</span>
+                <span>4. POLYMORPHISM - "Drawing Different Shapes"</span>
+            </div>
+            
+            <div class="analogy">
+                <h3>🎯 Real-World Analogy</h3>
+                <p>Imagine you're an art teacher asking students to "draw a shape." Each student might draw a circle, square, or triangle, but they're all following the same instruction: "draw a shape." The same command produces different results based on the specific type of shape.</p>
+            </div>
+
+            <div class="visualization">
+                <h3>📊 Visual Representation</h3>
+                <div class="shapes-container">
+                    <div class="shape" onclick="drawShape('circle')">
+                        <div class="shape-icon">⭕</div>
+                        <div class="shape-name">Circle</div>
+                    </div>
+                    <div class="shape" onclick="drawShape('square')">
+                        <div class="shape-icon">⬜</div>
+                        <div class="shape-name">Square</div>
+                    </div>
+                    <div class="shape" onclick="drawShape('triangle')">
+                        <div class="shape-icon">🔺</div>
+                        <div class="shape-name">Triangle</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>🎮 Interactive Demo</h3>
+                <button class="demo-button" onclick="drawAllShapes()">Draw All Shapes</button>
+                <button class="demo-button" onclick="calculateAreas()">Calculate Areas</button>
+                <div class="demo-output" id="shapeOutput">Click buttons to see polymorphism in action...</div>
+            </div>
+
+            <div class="code-example">
+<span class="comment"># Polymorphism Example</span>
+<span class="keyword">class</span> Shape:
+    <span class="keyword">def</span> draw(self):
+        <span class="comment"># Generic draw method - to be overridden</span>
+        <span class="keyword">print</span>(<span class="string">f"Drawing a generic {self.name}"</span>)
+
+<span class="keyword">class</span> Circle(Shape):
+    <span class="keyword">def</span> draw(self):
+        <span class="comment"># Circle-specific drawing</span>
+        <span class="keyword">print</span>(<span class="string">"Drawing a circle ⭕"</span>)
+
+<span class="keyword">def</span> draw_all_shapes(shapes):
+    <span class="comment"># Same method call, different behavior!</span>
+    <span class="keyword">for</span> shape <span class="keyword">in</span> shapes:
+        shape.draw()  <span class="comment"># Polymorphism in action</span>
+            </div>
+
+            <div class="benefits">
+                <h3>✅ Polymorphism Benefits</h3>
+                <ul>
+                    <li>Flexibility: Same code works with different object types</li>
+                    <li>Extensibility: Easy to add new shapes without changing existing code</li>
+                    <li>Consistency: Uniform interface for different implementations</li>
+                    <li>Maintainability: Changes to one shape don't affect others</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="comparison-table">
+            <h2>📊 Summary Comparison Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Main Purpose</th>
+                        <th>Real-World Analogy</th>
+                        <th>Key Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Encapsulation</strong></td>
+                        <td>Bundle data and methods together, hide internal details</td>
+                        <td>Car Dashboard - hide engine, show speedometer</td>
+                        <td>Data Protection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Abstraction</strong></td>
+                        <td>Hide complexity, show only essential features</td>
+                        <td>TV Remote - simple buttons, complex internals hidden</td>
+                        <td>Simplifies Complexity</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inheritance</strong></td>
+                        <td>Create new classes based on existing classes</td>
+                        <td>Animal Family - dogs inherit from animals, add bark</td>
+                        <td>Code Reuse</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Polymorphism</strong></td>
+                        <td>Same interface, different behavior</td>
+                        <td>Art Class - "draw shape" produces different results</td>
+                        <td>Flexibility</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <h2>🎉 Congratulations!</h2>
+            <p>You've learned the four pillars of Object-Oriented Programming!</p>
+            <p>These concepts work together to create maintainable, flexible, and reusable code.</p>
+        </div>
+    </div>
+
+    <script>
+        // Car Demo Variables
+        let carFuel = 100;
+        let carSpeed = 0;
+        let carEngineRunning = false;
+
+        // TV Demo Variables
+        let tvOn = false;
+        let tvVolume = 50;
+        let tvChannel = 1;
+
+        // Animal Demo Variables
+        let animals = [];
+
+        // Shape Demo Variables
+        let shapes = [
+            { type: 'circle', icon: '⭕', area: 78.54 },
+            { type: 'square', icon: '⬜', area: 16.00 },
+            { type: 'triangle', icon: '🔺', area: 24.00 }
+        ];
+
+        // Car Functions
+        function startCar() {
+            if (carFuel > 0) {
+                carEngineRunning = true;
+                document.getElementById('engineStatus').textContent = 'RUNNING';
+                document.getElementById('carOutput').innerHTML = '🚗 Car engine started!<br>Fuel level: ' + carFuel + '%';
+            } else {
+                document.getElementById('carOutput').innerHTML = '❌ Cannot start - no fuel!';
+            }
+        }
+
+        function accelerateCar() {
+            if (carEngineRunning) {
+                carSpeed += 10;
+                carFuel -= 2;
+                document.getElementById('speedometer').textContent = carSpeed + ' mph';
+                document.getElementById('fuelLevel').style.width = carFuel + '%';
+                document.getElementById('carOutput').innerHTML = '🚗 Accelerating! Speed: ' + carSpeed + ' mph<br>Fuel consumed: 2%';
+            } else {
+                document.getElementById('carOutput').innerHTML = '❌ Start the engine first!';
+            }
+        }
+
+        function checkFuel() {
+            document.getElementById('carOutput').innerHTML = '⛽ Fuel level: ' + carFuel + '%';
+        }
+
+        // TV Functions
+        function powerTV() {
+            tvOn = !tvOn;
+            document.getElementById('tvStatus').textContent = tvOn ? 'ON' : 'OFF';
+        }
+
+        function volumeUp() {
+            if (tvOn) {
+                tvVolume = Math.min(100, tvVolume + 10);
+                document.getElementById('tvVolume').textContent = tvVolume;
+            }
+        }
+
+        function changeChannel() {
+            if (tvOn) {
+                tvChannel = (tvChannel % 10) + 1;
+                document.getElementById('tvChannel').textContent = tvChannel;
+            }
+        }
+
+        function useSamsungRemote() {
+            document.getElementById('tvOutput').innerHTML = '📺 Using Samsung Remote:<br>Samsung TV turned ON!<br>Samsung volume: 60<br>Samsung channel changed to: 5';
+        }
+
+        function useSonyRemote() {
+            document.getElementById('tvOutput').innerHTML = '📺 Using Sony Remote:<br>Sony TV activated!<br>Sony volume: 55<br>Sony switched to channel: 5';
+        }
+
+        // Animal Functions
+        function createDog() {
+            const dog = { name: 'Buddy', type: 'Dog', breed: 'Golden Retriever', energy: 100 };
+            animals.push(dog);
+            document.getElementById('animalOutput').innerHTML = '🐕 Created: ' + dog.name + ' (' + dog.type + ', ' + dog.breed + ')<br>Energy: ' + dog.energy;
+        }
+
+        function createCat() {
+            const cat = { name: 'Whiskers', type: 'Cat', color: 'Orange', energy: 100 };
+            animals.push(cat);
+            document.getElementById('animalOutput').innerHTML = '🐱 Created: ' + cat.name + ' (' + cat.type + ', ' + cat.color + ')<br>Energy: ' + cat.energy;
+        }
+
+        function makeAnimalsAct() {
+            let output = '';
+            animals.forEach(animal => {
+                if (animal.type === 'Dog') {
+                    output += '🐕 ' + animal.name + ' barks: Woof! Woof!<br>';
+                    output += '🐕 ' + animal.name + ' fetches the ball!<br>';
+                } else if (animal.type === 'Cat') {
+                    output += '🐱 ' + animal.name + ' meows: Meow! Meow!<br>';
+                    output += '🐱 ' + animal.name + ' climbs up the tree!<br>';
+                }
+                animal.energy -= 15;
+                output += 'Energy: ' + animal.energy + '<br><br>';
+            });
+            document.getElementById('animalOutput').innerHTML = output || 'No animals created yet!';
+        }
+
+        // Shape Functions
+        function drawShape(shapeType) {
+            const shape = shapes.find(s => s.type === shapeType);
+            if (shape) {
+                document.getElementById('shapeOutput').innerHTML = '🎨 Drawing a ' + shapeType + '<br>' + shape.icon + '<br>Area: ' + shape.area;
+            }
+        }
+
+        function drawAllShapes() {
+            let output = '🎨 ART CLASS - Drawing All Shapes:<br><br>';
+            let totalArea = 0;
+            shapes.forEach(shape => {
+                output += 'Drawing a ' + shape.type + '<br>' + shape.icon + '<br>Area: ' + shape.area + '<br><br>';
+                totalArea += shape.area;
+            });
+            output += 'Total area of all shapes: ' + totalArea.toFixed(2);
+            document.getElementById('shapeOutput').innerHTML = output;
+        }
+
+        function calculateAreas() {
+            let output = '📏 AREA CALCULATION:<br><br>';
+            shapes.forEach((shape, index) => {
+                output += 'Shape ' + (index + 1) + ': ' + shape.type.charAt(0).toUpperCase() + shape.type.slice(1) + ' has area ' + shape.area.toFixed(2) + '<br>';
+            });
+            document.getElementById('shapeOutput').innerHTML = output;
+        }
+
+        // Add animations on scroll
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.concept-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    card.classList.add('slide-in');
+                }
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.concept-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('slide-in');
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
